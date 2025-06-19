@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="admin-page">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>ADMINISTRATOR</h2>
+        <a href="#" onclick="alert('Anda sudah berada pada laman Cek Ruangan'); return false;">Dashboard</a>
+        <a href="{{ url_for ('admin_peminjaman')}}">Kelola Pengguna</a>
+        <a href="{{url_for ('admin_barang')}}">Kelola Ruangan</a>
+        <a href="{{ url_for('logout') }}">Log out</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="admin-header">
+            <h1>Halaman Admin</h1>
+        </div>
+        
+        <!-- Data Peminjaman -->
+        <h2>Data Peminjaman</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Ruangan</th>
+                    <th>Barang</th>
+                    <th>Tanggal</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in peminjamans %}
+                <tr>
+                    <td>{{ p.user.username }}</td>
+                    <td>{{ p.ruangan.nama }}</td>
+                    <td>{{ p.barang.nama }}</td>
+                    <td>{{ p.tanggal_pinjam.strftime('%d-%m-%Y') }}</td>
+                    <td>{{ p.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    <div class="button-container">
+    <a href="{{ url_for('download_peminjaman') }}" class="download-button">Download Laporan Peminjaman</a>
+    </div>
+    
+        <!-- Kalender -->
+        <h2>Cek Status Peminjaman (Kalender)</h2>
+        <div id="calendar" data-events='{{ events_json | safe }}'></div>
+        <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+        <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+            console.log("data-events:", calendarEl.dataset.events);
+
+            var eventsData = JSON.parse(calendarEl.dataset.events || '[]');
+            console.log("Parsed events:", eventsData);
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            locale: 'id',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            events: '/api/peminjaman'
+            });
+
+            calendar.render();
+        });
+        </script>
+
+    </div>
+</div>
+</body>
+</html>

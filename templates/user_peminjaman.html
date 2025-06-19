@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Peminjaman</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+</head>
+<body>
+  <div id="flash-message-container"></div>
+  <div class="container">
+    <div class="sidebar">
+      <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/9068/9068676.png" width="40"/>
+        <div><strong>SISTEM INFORMASI PEMINJAMAN RUANGAN DAN INVENTARIS</strong></div>
+      </div>
+      <div class="user-profile">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="User Icon" />
+        <h4>{{ user }}</h4>
+      </div>
+      <div class="menu">
+        <a href="{{ url_for('user_peminjaman') }}">Ajukan Peminjaman</a>
+        <a href="{{ url_for('user_status') }}">Cek Status</a>
+        <a href="{{ url_for('logout') }}">Log out</a>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <form id="formPeminjaman" action="/user/peminjaman" method="post" class="form-peminjaman" enctype="multipart/form-data">
+        <div class="section-header">
+          <h2>Form Peminjaman</h2>
+        </div>
+        <div class="alert">
+          Mohon hanya mengisi form ini satu kali saja.
+        </div>
+
+        <div class="form-group">
+          <label for="tanggal">Tanggal Peminjaman <span class="required"></span></label>
+          <input type="date" name="tanggal" id="tanggal" required>
+        </div>
+
+        <div class="form-group">
+          <label for="ruangan_id">Ruangan <span class="required"></span></label>
+          <select name="ruangan_id" id="ruangan_id" required>
+            <option value="">-- Pilih Ruangan --</option>
+            {% for r in ruangan %}
+              <option value="{{ r.id }}">{{ r.nama }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="barang_id">Barang <span class="required"></span></label>
+          <select name="barang_id" id="barang_id" required>
+            <option value="">-- Pilih Barang --</option>
+            {% for b in barang %}
+              <option value="{{ b.id }}">{{ b.nama }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="surat_izin">Upload Surat Izin / Persetujuan <span class="required"></span></label>
+          <input type="file" name="surat_izin" id="surat_izin" required>
+        </div>
+
+        <div class="form-group">
+          <label for="nomor_hp">No. HP / Telepon <span class="required"></span></label>
+          <input type="text" name="nomor_hp" id="nomor_hp" required>
+        </div>
+
+        <div class="form-group">
+          <label for="deskripsi_acara">Deskripsi Acara <span class="required"></span></label>
+          <textarea name="deskripsi_acara" id="deskripsi_acara" required></textarea>
+        </div>
+
+        <div class="p"> 
+          <p>Dengan ini menyatakan bahwa saya bertanggung jawab penuh atas</p>
+          <ol>
+            <li>Segala konsekuensi kerusakan peralatan yang kami pinjam.</li>
+            <li>Kebersihan lokasi yang digunakan.</li>
+            <li>Pengembalian seluruh peralatan yang dipinjam.</li>
+            <li>Pengembalian fungsi AC, lampu ruangan, LCD, kipas angin, ke posisi OFF setelah selesai kegiatan.</li>
+            <li>Menutup dan mengunci ruangan setelah selesai kegiatan, dan langsung mengembalikan kunci ruangan kepada petugas Keuangan dan Umum.</li>
+          </ol>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" required> Ya, saya setuju
+        </label>
+
+        <button type="submit">Ajukan Peminjaman</button>
+      </form>
+    </div>
+
+    <div id="calendar" class="calendar-box">
+      <div id="calendar"></div>
+    </div>
+  </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="popup-overlay" id="flash-popup">
+          <div class="popup-content"> <button type="button" class="popup-close">&times;</button>
+
+            <h4>Pemberitahuan</h4>
+            
+            {% for category, message in messages %}
+              <div class="flash-message flash-{{ category|lower }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endwith %}
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const calendarEl = document.getElementById('calendar');
+      const calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        locale: 'id',
+        events: '/api/peminjaman'
+      });
+      calendar.render();
+    });
+
+
+    // Script untuk fungsionalitas tombol close pada pop-up
+  document.addEventListener('DOMContentLoaded', function() {
+    
+    // 1. Mencari elemen tombol close berdasarkan class-nya
+    const closeButton = document.querySelector('.popup-close');
+    
+    // 2. Mencari elemen utama pop-up berdasarkan ID-nya
+    const popup = document.getElementById('flash-popup');
+
+    // 3. Pengecekan: Hanya jalankan kode jika pop-up dan tombolnya ada di halaman
+    if (closeButton && popup) {
+      
+      // 4. Tambahkan 'pendengar acara' yang akan berjalan saat tombol di-klik
+      closeButton.addEventListener('click', function() {
+        
+        // 5. Saat di-klik, sembunyikan seluruh pop-up
+        popup.style.display = 'none';
+
+      });
+    }
+  });
+  </script>
+</body>
+</html>

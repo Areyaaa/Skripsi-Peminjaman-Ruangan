@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="admin-page">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>ADMINISTRATOR</h2>
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_peminjaman') }}">Kelola Pengguna</a>
+        <a href="{{ url_for('admin_barang') }}">Kelola Ruangan</a>
+        <a href="{{ url_for('logout') }}">Log out</a>
+    </div>
+
+    <!-- Konten Utama -->
+    <div class="main-content">
+        <div class="form-box">
+        <h2>Tambah Ruangan</h2>
+        <form method="POST">
+            <input name="nama_ruangan" placeholder="Nama Ruangan" required>
+            <input name="kapasitas_ruangan" placeholder="Kapasitas Ruangan" required>
+            <button type="submit">Tambah Ruangan</button>
+        </form>
+
+        <h2>Tambah Barang</h2>
+        <form method="POST">
+            <input name="nama_barang" placeholder="Nama Barang" required>
+            <input name="deskripsi_barang" placeholder="Deskripsi Barang" required>
+            <button type="submit">Tambah Barang</button>
+        </form>
+        </div>
+        <hr>
+
+        <h3>Daftar Ruangan</h3>
+        <ul class="data-list">
+            {% for r in ruangan %}
+                <li><strong>{{ r.nama }}</strong> - {{ r.lokasi }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Daftar Barang</h3>
+        <ul class="data-list">
+            {% for b in barang %}
+                <li><strong>{{ b.nama }}</strong> - {{ b.deskripsi }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+</body>
+</html>

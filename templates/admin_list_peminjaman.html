@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Semua Peminjaman</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body class="admin-page">
+        <!-- Sidebar -->
+<div class="sidebar">
+    <h2>ADMINISTRATOR</h2>
+    <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('admin_peminjaman') }}">Kelola Pengguna</a>
+    <a href="{{ url_for('admin_barang') }}">Kelola Ruangan</a>
+    <a href="{{ url_for('logout') }}">Log out</a>
+    </div>
+
+    <div class="main-content">
+    <h2>Daftar Semua Peminjaman</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Nama Peminjam</th>
+                <th>Role</th>
+                <th>Barang</th>
+                <th>Ruangan</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th>Surat Disposisi</th>
+                <th>Edit</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in data %}
+            <tr>
+                <td>{{ p.user.username }}</td>
+                <td>{{ p.user.role }}</td>
+                <td>{{ p.barang.nama }}</td>
+                <td>{{ p.ruangan.nama }}</td>
+                <td>{{ p.tanggal_pinjam.strftime('%d-%m-%Y') }}</td>
+                <td>
+                    <form method="POST" style="display:inline;">
+                        <input type="hidden" name="peminjaman_id" value="{{ p.id }}">
+                        <select name="status" onchange="this.form.submit()">
+                            <option value="pending" {% if p.status == 'pending' %}selected{% endif %}>Pending</option>
+                            <option value="disetujui" {% if p.status == 'disetujui' %}selected{% endif %}>Disetujui</option>
+                            <option value="ditolak" {% if p.status == 'ditolak' %}selected{% endif %}>Ditolak</option>
+                        </select>
+                    </form>
+                </td>
+                <td>
+                    <form action="{{ url_for('upload_disposisi', peminjaman_id=p.id) }}" method="post" enctype="multipart/form-data" style="display:flex; align-items:center; gap:5px;">
+                        <input type="file" name="file" accept=".pdf,.doc,.docx" 
+                            {% if p.surat_disposisi %} style="display: none;" {% else %} required {% endif %}>
+                        
+                        {% if p.surat_disposisi %}
+                            <a href="{{ url_for('uploaded_file', filename=p.surat_disposisi) }}" target="_blank" 
+                            style="padding: 5px 10px; background-color: #28a745; color: white; text-decoration: none; border-radius: 3px;">Lihat</a>
+                            
+                            <button type="button" 
+                                    onclick="this.parentElement.querySelector('input[type=file]').style.display='inline-block'; 
+                                            this.style.display='none'; 
+                                            this.nextElementSibling.style.display='inline-block'; 
+                                            this.parentElement.querySelector('a').style.display='none';"
+                                    style="padding: 5px 10px; background-color: #ffc107; color: white; border: none; border-radius: 3px; cursor: pointer;">Ganti</button>
+                            
+                            <button type="submit" 
+                                    style="padding: 5px 10px; background-color: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; display:none;">Upload</button>
+                        {% else %}
+                            <button type="submit" 
+                                    style="padding: 5px 10px; background-color: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer;">Upload</button>
+                        {% endif %}
+                    </form>
+                </td>
+                <td>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <a href="{{ url_for('admin_delete_peminjaman', id=p.id) }}" 
+                        style="padding: 8px 16px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 5px; cursor: pointer;" 
+                        onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?');">
+                            Hapus
+                        </a>
+                        <a href="/admin/peminjaman/edit/{{ p.id }}" style="padding: 8px 16px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+                            Edit
+                        </a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</body>
+</html>

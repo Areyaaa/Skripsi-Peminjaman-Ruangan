@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Status Peminjaman</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body>
+  <div class="container">
+    <div class="sidebar">
+     <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/9068/9068676.png" width="40"/>
+      <div><strong>SISTEM INFORMASI PEMINJAMAN RUANGAN DAN INVENTARIS</strong></div>
+    </div>
+    <div class="user-profile">
+      <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="User Icon" />
+      <h4>{{ user }}</h4>
+    </div>
+    <div class="menu">
+      <a href="{{ url_for('user_peminjaman') }}">Ajukan Peminjaman</a>
+      <a href="{{ url_for('user_status') }}">Cek Status</a>
+      <a href="{{ url_for('logout') }}">Log out</a>
+    </div>
+  </div>
+
+    <div class="content-wrapper">
+    <h2>Status Peminjaman Anda</h2>
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Ruangan</th>
+                <th>Barang</th>
+                <th>Status</th>
+                <th>Surat Disposisi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in peminjaman %}
+            <tr>
+                <td>{{ p.tanggal_pinjam.strftime('%d-%m-%Y') }}</td>
+                <td>{{ p.ruangan.nama }}</td>
+                <td>{{ p.barang.nama }}</td>
+                <td class="status {{ p.status }}">{{ p.status.capitalize() }}</td>
+                <td>
+                    {% if p.status == 'disetujui' and p.surat_disposisi %}
+                        <a href="{{ url_for('uploaded_file', filename=p.surat_disposisi) }}" target="_blank">📄 Lihat</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">Belum ada peminjaman</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  </head>
+</body>
+</html>

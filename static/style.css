@@ -1,0 +1,641 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  padding: 0;
+}
+
+h2 {
+  text-align: left;
+  color: #333;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  font-size: 14px;
+}
+
+table thead {
+  background-color: #28dfe2;
+  color: rgb(0, 0, 0);
+}
+
+table th {
+  padding: 50px 70px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+table td {
+  text-align: justify;
+  padding: 20px 50px;
+  min-width: 100px;
+}
+
+table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+textarea {
+  height: 90px;
+  width: 260px;
+}
+
+/* Admin Sidebar */
+
+/* Sidebar */
+.admin-page .sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 230px;
+  background-color: #1dd3c6; /* Gunakan satu warna konsisten */
+  color: white;
+  padding: 20px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.admin-page .sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+.admin-page .sidebar a {
+  display: block;
+  margin: 15px 0;
+  padding: 10px 20px;
+  text-decoration: none;
+  color: rgb(0, 0, 0);
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.admin-page .sidebar a:hover {
+  background-color: #00b3a1; /* warna hover yang lebih lembut */
+}
+
+/* Header */
+.admin-page .header {
+  margin-left: 230px;
+  padding: 20px;
+  background-color: #f5f5f5;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.admin-page body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f5f5;
+  display: flex;
+}
+
+.admin-page .main-content {
+  margin-left: 230px;
+  padding: 20px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.admin-page h1,
+h2 {
+  color: #333;
+}
+
+.form-box {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.admin-page table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.admin-page th,
+td {
+  padding: 20px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.admin-page th {
+  background-color: #21b2b5;
+  color: rgb(0, 0, 0);
+}
+
+.admin-page tr:nth-child(even) {
+  background-color: #f0f9fa;
+}
+
+.admin-page form {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.admin-page input,
+button {
+  padding: 8px;
+  margin: 5px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.admin-page button {
+  background-color: #007bff;
+  color: rgb(0, 0, 0);
+  border: none;
+  cursor: pointer;
+}
+
+.admin-page button:hover {
+  background-color: #0056b3;
+}
+
+.admin-page #calendar {
+  max-width: 100%;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.admin-page #calendar {
+  max-width: 100%;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.admin-page hr {
+  border: 1px solid #ddd;
+  margin: 30px 0;
+}
+
+.admin-page a {
+  text-decoration: none;
+  color: #000000;
+}
+
+.admin-page a:hover {
+  text-decoration: underline;
+}
+
+.admin-page .admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.admin-page .admin-header h1 {
+  margin: 0;
+}
+
+.admin-page .admin-header .admin-info {
+  text-align: right;
+  font-size: 14px;
+}
+
+/* Konten Utama */
+.admin-page .main-content {
+    flex: 1;
+    padding: 40px;
+}
+
+.admin-page h2, h3 {
+    color: #2c3e50;
+}
+
+.admin-page form {
+    margin-bottom: 30px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.admin-page input {
+    width: calc(100% - 20px);
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.admin-page button {
+    padding: 10px 15px;
+    background-color: #2980b9;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.admin-page button:hover {
+    background-color: #3498db;
+}
+
+.admin-page .data-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.admin-page .data-list li {
+    background-color: #fff;
+    margin: 8px 0;
+    padding: 12px;
+    border-left: 5px solid #2980b9;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.content-wrapper {
+  flex: 1;
+  padding: 40px;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Bikin konten rata kiri */
+}
+
+.content-wrapper h2 {
+  margin-bottom: 10px;
+  color: #333;
+  box-sizing: 10px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: 30px;
+  color: #333;
+}
+
+.content {
+  width: 100%;
+  max-width: 900px;
+}
+
+.form-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 20px;
+}
+
+.form-peminjaman {
+  flex: 1;
+  max-width: 600px;
+  margin: 20px 0 20px 20px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-peminjaman label {
+  font-weight: bold;
+  text-align: left;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form-peminjaman input,
+.form-peminjaman select {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.form-peminjaman button {
+  background-color: #28dfe2;
+  color: rgb(0, 0, 0);
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.form-peminjaman button:hover {
+  background-color: #000000;
+  color: #28dfe2;
+}
+
+.alert {
+  border: 1px solid #dc3545;
+  padding: 10px;
+  color: #721c24;
+  background-color: #f8d7da;
+  border-radius: 5px;
+}
+
+.checkbox-label {
+  accent-color: #28a745;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.p {
+  max-width: 30vw;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.status {
+  margin: 20px;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  text-align: center;
+  vertical-align: middle;
+}
+
+
+.status.disetujui {
+  background-color: #28a745;
+  color: white;
+}
+
+.status.pending {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.status.ditolak {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* ==== Sidebar Layout ==== */
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 260px;
+  background-color: #f0f4ff;
+  padding: 20px;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo */
+.sidebar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.sidebar .logo img {
+  width: 40px;
+  margin-right: 10px;
+}
+
+/* User Profile */
+.user-profile {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.user-profile img {
+  width: 60px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  background-color: #ccc;
+}
+
+.user-profile h4 {
+  margin: 5px 0 0;
+}
+
+/* Menu */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.menu a:hover {
+  background-color: #cddfff;
+  color: #000;
+}
+
+.logout {
+  margin-top: 50px;
+  font-size: 14px;
+  color: #444;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  background-color: #f4f4f4;
+}
+
+.main-content h2 {
+  margin-bottom: 20px;
+}
+
+.button-container {
+  display: flex; /* Mengaktifkan Flexbox pada parent container */
+  justify-content: flex-end; /* Memindahkan semua item di dalam flex container ke sisi kanan */
+  width: 100%; /* Pastikan container mengambil seluruh lebar yang tersedia */
+  margin-top: 20px; /* Opsional: Atur jarak di atas tombol jika diperlukan */
+}
+
+/* Kode CSS untuk .download-button yang sudah ada */
+.download-button {
+  display: inline-block; /* Ini penting agar tombol tetap seperti elemen inline-block */
+  background-color: #21b2b5;
+  color: rgb(255, 255, 255);
+  padding: 12px 25px;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  /* Hapus margin-left: auto; jika sudah ada, karena justify-content: flex-end sudah menangani */
+  margin-bottom: 20px; /* Jarak di bawah tombol */
+}
+
+.flash-container {
+  margin-bottom: 20px;
+}
+.flash {
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+.flash-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+.flash-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+.flash-warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+/* Calendar */
+.calendar-box {
+  flex: 1;
+  min-width: 300px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin: 40px 0;
+}
+
+ .popup-overlay {
+    position: fixed; /* Tetap di layar, bahkan saat di-scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Warna hitam semi-transparan */
+    z-index: 1000; /* Pastikan berada di atas konten lain */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Kotak konten pop-up di tengah */
+  .popup-content {
+    background: #ffffff;
+    padding: 25px;
+    width: 90%;
+    max-width: 450px;
+    position: relative; /* Diperlukan untuk posisi tombol close */
+    animation: fadeIn 0.3s ease-out; /* Animasi saat muncul */
+  }
+  
+  .popup-content h4 {
+      margin-top: 0;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      font-family: sans-serif;
+  }
+
+/* Tombol close (X) di pojok kanan atas */
+#flash-popup .popup-close {
+  /* Menghapus gaya default dari browser */
+  background: none;
+  border: none;
+  padding: 0;
+
+  /* Gaya yang sudah ada sebelumnya */
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #000000;
+  cursor: pointer; /* Menjadikan kursor seperti link */
+}
+.popup-close:hover {
+  color: #000;
+}
+
+  /* Styling untuk setiap pesan di dalam pop-up */
+  .flash-message {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-family: sans-serif;
+  }
+
+  /* Contoh styling berdasarkan kategori 'error' */
+  .flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+  
+  /* Anda bisa menambahkan kategori lain, misal: 'success' */
+  .flash-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+  }
+
+  /* Animasi sederhana agar pop-up tidak muncul secara kaku */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+#calendar {
+  flex: 1;
+  padding: 40px;
+  margin: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}
